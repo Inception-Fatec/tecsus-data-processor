@@ -23,6 +23,7 @@ const MONGO_COLLECTION = process.env.MONGODB_COLLECTION_NAME || "raw_payloads";
 
 let mongoClient: MongoClient | null = null;
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function getCollection(): Promise<any> {
   if (!mongoClient) {
     mongoClient = new MongoClient(MONGO_URI, {
